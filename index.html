@@ -1765,7 +1765,8 @@ function gCard(g,b,teacher,locked){if(locked)return `<div class="card gcard g-${
 function gramList(list,b,teacher,open){return [1,2,3].map(l=>{const L=list.filter(g=>g.level===l);if(!L.length)return '';
   if(teacher){const cl=!!(S.gLvClosed&&S.gLvClosed[l]);
     return `<button type="button" class="glvh ${cl?'':'op'}" aria-expanded="${!cl}" onclick="S.gLvClosed=S.gLvClosed||{};S.gLvClosed[${l}]=!S.gLvClosed[${l}];render()"><span class="chev">›</span><span class="grow">${t('lv'+l)}</span><span class="sm mu">${L.length}</span></button>`+(cl?'':L.map(g=>gCard(g,b,true,false)).join(''))}
-  return `<h2>${t('lv'+l)}${l>myGL()?' 🔒':''}</h2>`+L.map(g=>gCard(g,b,teacher,g.level>myGL()&&!(open&&open.has(g.key)))).join('')}).join('')}
+  const op=!!(S.gLvOpen&&S.gLvOpen[l])||(S.gOpen&&L.some(g=>g.key===S.gOpen));
+  return `<button type="button" class="glvh ${op?'op':''}" aria-expanded="${op}" onclick="S.gLvOpen=S.gLvOpen||{};S.gLvOpen[${l}]=!${op};if(!S.gLvOpen[${l}]&&S.gOpen&&(GB[S.gOpen]||{}).level===${l})S.gOpen=null;render()"><span class="chev">›</span><span class="grow">${t('lv'+l)}${l>myGL()?' 🔒':''}</span><span class="sm mu">${L.length}</span></button>`+(op?L.map(g=>gCard(g,b,teacher,g.level>myGL()&&!(open&&open.has(g.key)))).join(''):'')}).join('')}
 function vGfs(){if(S.mode==='quiz'&&S.quiz)return vQuiz(null);if(S.mode==='glat'&&S.glat)return vGlat();
   return `<div class="v2ttl"><div class="v2k o">${t('learn')}</div><h1>${esc(catName('gfs'))}</h1></div>
   <div class="sm mu" style="margin:6px 0 14px">${t('gfsFull')} · ${t('glYour')} <b style="color:var(--ac)">${t('lv'+myGL())}</b></div>
