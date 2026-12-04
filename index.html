@@ -684,6 +684,30 @@ button.back:hover{border:0;color:var(--ac);opacity:.75}button.back:active{transf
 @media (prefers-reduced-motion:reduce){.in *,.in>i{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}.in-ph{transition-duration:.01s}}
 .in-ov{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;overflow-y:auto;background:#0A0908}.in-ov .in{flex:1}
 .in-hi{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--a);font-weight:700;margin-bottom:12px}.in.go .in-hi{animation:inFade .8s .35s both}
+/* sambutan ZETORO sebelum layar foto */
+.sp{position:fixed;inset:0;z-index:320;background:#0A0908;display:grid;place-items:center;overflow:hidden;cursor:pointer;animation:inFade .45s backwards;transition:opacity .6s ease,transform .6s ease,filter .6s ease}
+.sp.out{opacity:0;transform:scale(1.06);filter:blur(10px);pointer-events:none}
+.sp-glow{position:absolute;left:50%;top:50%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(circle,rgba(208,138,91,.5),transparent 62%);filter:blur(30px);opacity:0;animation:spGlow 3.8s ease-out both;pointer-events:none}
+.sp-ring{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:1px solid rgba(208,138,91,.55);opacity:0;animation:spRing 2.6s .5s cubic-bezier(.2,.6,.3,1) both;pointer-events:none}.sp-ring.b{animation-delay:1.1s}
+.sp-pt{position:absolute;inset:0;pointer-events:none}
+.sp-pt i{position:absolute;bottom:-14px;width:var(--s);height:var(--s);border-radius:50%;background:#D08A5B;opacity:0;filter:blur(1px);animation:spUp var(--t) var(--d) linear infinite}
+.sp-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px}
+.sp-k{font-size:12px;font-weight:600;letter-spacing:.55em;margin-right:-.55em;text-transform:uppercase;color:#9A928A;opacity:0;animation:spK 1.4s .3s cubic-bezier(.2,.7,.2,1) both}
+.sp-mk{width:64px;height:64px;border-radius:20px;background:#fff;display:grid;place-items:center;box-shadow:0 0 60px rgba(208,138,91,.45);transform:scale(.4) rotate(-12deg);opacity:0;animation:spMk .9s .25s cubic-bezier(.3,1.6,.5,1) both}
+.sp-mk path{stroke-dasharray:130;stroke-dashoffset:130;animation:spDraw 1s .7s ease-out both}
+.sp-wm{display:flex;font-weight:800;font-size:38px;letter-spacing:.14em;margin-right:-.14em;line-height:1.1}
+.sp-wm span{display:inline-block;opacity:0;transform:translateY(30px);filter:blur(10px);background:linear-gradient(100deg,#F4EFE9 0 40%,#D08A5B 50%,#F4EFE9 60% 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:spL .8s calc(.9s + var(--i)*.1s) cubic-bezier(.2,.9,.25,1) both,spShine 1.2s calc(2s + var(--i)*.08s) ease-in-out both}
+.sp-ln{height:2px;width:0;border-radius:2px;background:linear-gradient(90deg,transparent,#D08A5B,transparent);animation:spLn 1.3s 1.7s cubic-bezier(.6,0,.2,1) both}
+@keyframes spGlow{0%{opacity:0;transform:scale(.5)}40%{opacity:.9}100%{opacity:.4;transform:scale(1)}}
+@keyframes spRing{0%{opacity:.8;transform:scale(.3)}100%{opacity:0;transform:scale(5)}}
+@keyframes spUp{0%{opacity:0;transform:translateY(0)}10%{opacity:.6}90%{opacity:.25}100%{opacity:0;transform:translateY(-110vh)}}
+@keyframes spK{from{opacity:0;filter:blur(4px);letter-spacing:1.1em}to{opacity:1;filter:none;letter-spacing:.55em}}
+@keyframes spMk{to{opacity:1;transform:none}}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@keyframes spL{to{opacity:1;transform:none;filter:none}}
+@keyframes spShine{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes spLn{to{width:min(220px,60vw)}}
+@media (prefers-reduced-motion:reduce){.sp *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 /* welcome setelah login */
 .wel{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;text-align:center;transition:opacity .7s ease .2s,visibility .9s;cursor:pointer;overflow:hidden}
 .wel::before{content:"";position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,var(--ac) 0%,transparent 62%);opacity:0;animation:welGlow 4s .2s ease-out both;pointer-events:none}
@@ -1094,7 +1118,7 @@ function vIntro(ov){
 function inShow(i){S.inSlide=((i%3)+3)%3;const gb=document.querySelector('#intro .in-go');if(gb)gb.classList.toggle('last',S.inSlide===2);const lb=$('inBtn');if(lb)lb.textContent=S.inSlide===2?t('inGo'):t('inNext');document.querySelectorAll('#intro .in-ph').forEach((e,k)=>e.classList.toggle('on',k===S.inSlide));document.querySelectorAll('#intro .in-d').forEach((e,k)=>e.classList.toggle('on',k===S.inSlide))}
 function inRot(){clearInterval(S.inTimer);S.inTimer=setInterval(()=>{if(!$('intro')){clearInterval(S.inTimer);S.inTimer=null;return}if(document.hidden)return;inShow((S.inSlide||0)+1)},8500)}
 function inPick(i){inShow(i);inRot()}
-function introGo(){if((S.inSlide||0)<2){inPick((S.inSlide||0)+1);return}const e=$('intro'),w=$('wel');S.introSeen=true;if(e)e.classList.add('out');setTimeout(()=>{if(w){w.remove();clearInterval(S.inTimer);S.inTimer=null}else{S.intro=false;S.anim=true;render()}},420)}
+function introGo(){if((S.inSlide||0)<2){inPick((S.inSlide||0)+1);return}const w=$('wel');S.introSeen=true;clearInterval(S.inTimer);S.inTimer=null;if(w){splash();setTimeout(()=>{const x=$('wel');if(x)x.remove()},520)}else{S.intro=false;S.anim=true;render()}}
 function vLogin(){if(S.intro)return vIntro();const s=S.loginTab==='student',setup=!s&&S.needSetup,w=S.wodShown=S.wod||wodFallback(),dark=document.documentElement.dataset.theme==='dark',mv=S.segAnim;S.segAnim=false;
   const h1=lgHead(S.lgSlide||0,1.75);
   const form=setup?`<div class="lg-sub"><b>${t('setupTitle')}</b>${t('setupSub')}</div>
@@ -1166,9 +1190,18 @@ async function doLogin(){const u=$('u').value.trim().toLowerCase(),p=$('p').valu
     if(S.role==='teacher'&&!teacher){await doSignOut();S.err=t('notTeacherUrl')}
   },false);
   if(S.user)welcome();render()}
-function welcome(){const old=$('wel');if(old)old.remove();
-  const o=document.createElement('div');o.className='in-ov';o.id='wel';o.setAttribute('role','dialog');
-  o.innerHTML=vIntro(true);document.body.appendChild(o)}
+function welcome(){S.inSlide=0;showIntro()}
+function splash(){const o2=$('spl');if(o2)o2.remove();
+  const o=document.createElement('div');o.className='sp';o.id='spl';o.setAttribute('role','status');
+  const L='ZETORO'.split('').map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('');
+  const P=[...Array(14)].map((_,i)=>`<i style="left:${(i*37+11)%96}%;--d:${((i*37)%30/10).toFixed(1)}s;--s:${3+(i*5)%5}px;--t:${5+(i*3)%5}s"></i>`).join('');
+  o.innerHTML=`<i class="sp-glow"></i><i class="sp-ring"></i><i class="sp-ring b"></i><div class="sp-pt">${P}</div>
+   <div class="sp-in"><div class="sp-k">${t('welTo')}</div><div class="sp-mk"><svg width="34" height="34" viewBox="0 0 88 88" aria-hidden="true"><path d="M26 26h36L26 62h36" fill="none" stroke="#C2733F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div class="sp-wm" aria-label="Zetoro">${L}</div><div class="sp-ln"></div></div>`;
+  document.body.appendChild(o);let done=false;
+  const close=()=>{if(done)return;done=true;o.classList.add('out');setTimeout(()=>o.remove(),700)};
+  o.onclick=close;setTimeout(close,matchMedia('(prefers-reduced-motion: reduce)').matches?1200:4000)}
+function showIntro(){const old=$('wel');if(old)old.remove();const o=document.createElement('div');o.className='in-ov';o.id='wel';o.setAttribute('role','dialog');o.innerHTML=vIntro(true);document.body.appendChild(o)}
 async function doSetup(){const n=$('sn').value.trim(),e=$('u').value.trim().toLowerCase(),p=$('p').value;
   if(!n||!e||!p){S.err=t('fill');return render()}if(p.length<8){S.err=t('pwMin');return render()}lgBusy();
   await run(async()=>{await invokeAdmin({action:'setup_teacher',nama:n,email:e,password:p});
