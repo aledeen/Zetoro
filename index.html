@@ -1207,12 +1207,8 @@ function navLearn(){stopAudio();S.fPrev=null;const k=catOpen(S.cat)?S.cat:'vocab
   if(k==='gfs'){if(S.view!=='gfs'||S.mode!=='menu'){S.view='gfs';S.mode='menu';S.gOpen=null}render();scrollTo(0,0);return}
   if(S.view==='bab'&&S.tab==='score'){setTab('learn');scrollTo(0,0);return}
   S.view='vlist';S.mode='menu';render();scrollTo(0,0)}
-function vHome(){const s=S.user,n=hafalCount(s),L=lvlOf(n);
-  return `<div class="nm">${esc(s.nama||'')}</div>
-  <div class="v2lv"><div class="v2big">${L.i}</div><div class="grow"><div class="v2k">${t('level')} ${L.i}</div><b>${L.name}</b>
-   <div class="bar"><i style="width:${Math.round(L.pct*100)}%"></i></div>
-   <div class="v2r"><span>${n} ${t('v2hafal')}</span><span>${L.left?`${L.left} ${t('v2left')}`:t('maxLvl')}</span></div></div></div>
-  <div class="v2lbl"><span>${t('v2cats')}</span></div>
+function vHome(){
+  return `<div class="v2lbl" style="margin-top:4px"><span>${t('v2cats')}</span></div>
   <div class="v2grp">${stuCats().map(c=>{const op=catOpen(c.k);
     return `<div class="v2row ${op?'':'lk'}" ${op?`onclick="setCat('${c.k}')" role="button" tabindex="0"`:'aria-disabled="true"'}><div class="v2ic">${ic(c.ic,18)}</div><div class="grow"><b>${esc(c.name)}</b><div class="sm mu">${op?catSub(c.k):t('soon')}</div></div>
     <span class="v2ch">${ic(op?'chevr':'lock',16)}</span></div>`}).join('')}</div>`}
