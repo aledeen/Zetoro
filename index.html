@@ -545,6 +545,7 @@ header{border-bottom:0;padding:14px 16px 8px;background:var(--bg)}
 .ptile:hover{border-color:var(--ac)}.ptile:active{transform:scale(.98)}
 .ptile.on{border-color:var(--ac);background:var(--acs)}
 .ptile.lk{opacity:.45;cursor:default}.ptile.lk:hover{border-color:var(--line)}
+.v2row.ro{cursor:default}.v2row.ro:hover,.v2row.ro:active{background:none;transform:none}
 .pt-n .svi{display:block}
 .ptile b{font-size:13px;line-height:1.22;overflow-wrap:anywhere}.ptile .sm{font-size:11.5px}
 .pt-h{display:flex;align-items:center;gap:6px;margin-bottom:2px}
@@ -1262,14 +1263,14 @@ function vMe(){const s=S.user,n=hafalCount(s),L=lvlOf(n);
   ${sel==='vocab'?`<div class="v2lbl"><span>${t('pBabs')}</span><span>${n}/${tot} ${t('mastered')}</span></div>
    ${open.length?`<div class="v2grp">${open.map(b=>{const mx=maxOpenOf(s,b),ws=b.words.slice(0,mx*20),h=ws.filter(w=>st(s,w)==='hafal').length,pc=ws.length?Math.round(h/ws.length*100):0;
      const bq=Object.keys(s.quiz||{}).filter(k=>k.startsWith(b.id+'-')).map(k=>s.quiz[k].best).filter(x=>typeof x==='number'),bb=bq.length?Math.max(...bq):null;
-     return `<div class="v2row" onclick="openBab(${b.id},'score')" role="button" tabindex="0"><div class="grow"><b>${esc(b.nama)}</b>
+     return `<div class="v2row ro"><div class="grow"><b>${esc(b.nama)}</b>
       <div class="sm mu">${h}/${ws.length} ${t('mastered')}${bb===null?'':` · ${t('best')} ${bb}`}</div>
       <div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div></div>
-      <span class="v2pc ${pc?'on':''}">${pc}%</span><span class="v2ch">${ic('chevr',16)}</span></div>`}).join('')}</div>`
+      <span class="v2pc ${pc?'on':''}">${pc}%</span></div>`}).join('')}</div>`
      :`<div class="v2grp v2pad mu">${t('noBabs')}</div>`}`:''}
   ${sel==='gfs'?`<div class="v2lbl"><span>${t('gfsFull')}</span></div>
-   <div class="v2grp"><div class="v2row" onclick="setCat('gfs')" role="button" tabindex="0"><div class="grow"><b>${t('level')} ${gl}</b>
-    <div class="sm mu">${gn} ${t('gfsN')}</div></div><span class="v2ch">${ic('chevr',16)}</span></div></div>`:''}`}
+   <div class="v2grp"><div class="v2row ro"><div class="grow"><b>${t('level')} ${gl}</b>
+    <div class="sm mu">${gn} ${t('gfsN')}</div></div></div></div>`:''}`}
 function openBab(id,tab){S.bab=id;S.paket=Math.min(S.user.unlocked[id],pakets(bab(id)));S.view='bab';S.tab=tab||'learn';S.mode='menu';render();scrollTo(0,0)}
 function setTab(x){stopAudio();S.tab=x;S.mode='menu';render()}
 
