@@ -546,6 +546,7 @@ header{border-bottom:0;padding:14px 16px 8px;background:var(--bg)}
 .ptile.on{border-color:var(--ac);background:var(--acs)}
 .ptile.lk{opacity:.45;cursor:default}.ptile.lk:hover{border-color:var(--line)}
 .v2row.ro{cursor:default}.v2row.ro:hover,.v2row.ro:active{background:none;transform:none}
+.v2row>.gdot{margin:2px 2px 0 0;align-self:center}
 .pt-n .svi{display:block}
 .ptile b{font-size:13px;line-height:1.22;overflow-wrap:anywhere}.ptile .sm{font-size:11.5px}
 .pt-h{display:flex;align-items:center;gap:6px;margin-bottom:2px}
@@ -1922,13 +1923,15 @@ function vGlat(){const G=S.glat,g=GB[G.key]||{judul:G.key,grup:'other'};const ba
   const q=G.qs[G.i];return back+`<div class="qhead"><span class="tag g-${g.grup}"><i class="gdot"></i> ${esc(g.judul)}</span><span class="sm mu">${G.i+1}/${G.qs.length}</span></div><div class="bar"><i style="width:${G.i/G.qs.length*100}%"></i></div>
     <p class="mu sm" style="margin:12px 0 6px">${t('qGram')}</p>${gramBody(q,'glPick','glCheck')}${q.answered?`<button class="btn" style="margin-top:12px" onclick="glNext()">${G.i<G.qs.length-1?t('next'):t('finish')}</button>`:''}`}
 function gUse(key){let n=0;DB.babs.forEach(b=>b.words.forEach(w=>{if((w.tanda||[]).some(m=>m.g===key))n++}));return n}
+function gBodyS(g,ex,teacher){return `<div class="gbody"><p>${esc(g.penjelasan)}</p>${g.rumus?`<div class="rumus">${esc(g.rumus)}</div>`:''}${g.detail?`<p class="sm">${esc(g.detail)}</p>`:''}
+    ${g.contoh?`<div class="gex">${g.contoh.split('\n').filter(Boolean).map(x=>`<div>“${esc(x)}”<button class="mini" aria-label="${t('listen')}" onclick="speak('${jsq(x)}',.85,this)">${ic('spk',13)}</button></div>`).join('')}</div>`:''}
+    ${ex&&ex.length?`<div class="tag" style="margin-top:12px">${t('inThisBab')}</div>${ex.map(w=>`<div class="sm" style="margin:4px 0">“${cs(w)}”</div>`).join('')}`:''}
+    ${gVoice(g)}
+    ${!teacher?(()=>{const st=gStat(S.user.id,g.key);return `${st?`<div class="glat-row"><span class="sm mu">${t('gramQuizScore')}: ${st.benar}/${st.total}</span></div>`:''}${waBtn(waGram(g),'full')}`})():''}</div>`}
+function gTopic(key){stopAudio();S.gOpen=key;render();scrollTo(0,0)}
 function gCard(g,b,teacher,locked){if(locked)return `<div class="card gcard g-${g.grup} lockd" id="g_${g.key}"><button class="gch" onclick="toast(t('glLocked')+' '+t('lv${g.level}'))"><i class="gdot"></i><b class="grow">${esc(g.judul)}</b><span class="sm mu">🔒 ${t('lv'+g.level)}</span></button></div>`;
   const op=S.gOpen===g.key;const ex=b?curWords(b).filter(w=>(w.tanda||[]).some(m=>m.g===g.key)).slice(0,3):[];
-  const body=teacher&&op?gForm(g):op?`<div class="gbody"><p>${esc(g.penjelasan)}</p>${g.rumus?`<div class="rumus">${esc(g.rumus)}</div>`:''}${g.detail?`<p class="sm">${esc(g.detail)}</p>`:''}
-    ${g.contoh?`<div class="gex">${g.contoh.split('\n').filter(Boolean).map(x=>`<div>“${esc(x)}”<button class="mini" aria-label="${t('listen')}" onclick="speak('${jsq(x)}',.85,this)">${ic('spk',13)}</button></div>`).join('')}</div>`:''}
-    ${ex.length?`<div class="tag" style="margin-top:12px">${t('inThisBab')}</div>${ex.map(w=>`<div class="sm" style="margin:4px 0">“${cs(w)}”</div>`).join('')}`:''}
-    ${gVoice(g)}
-    ${!teacher?(()=>{const st=gStat(S.user.id,g.key);return `${st?`<div class="glat-row"><span class="sm mu">${t('gramQuizScore')}: ${st.benar}/${st.total}</span></div>`:''}${waBtn(waGram(g),'full')}`})():''}</div>`:'';
+  const body=teacher&&op?gForm(g):op?gBodyS(g,ex,teacher):'';
   return `<div class="card gcard g-${g.grup} ${op?'op':''}" id="g_${g.key}"><button class="gch" aria-expanded="${op}" onclick="S.gOpen=S.gOpen==='${g.key}'?null:'${g.key}';render()">${teacher?'<span class="chev chl">›</span>':''}<i class="gdot"></i><b class="grow">${esc(g.judul)}</b>${teacher?(()=>{const n=gUse(g.key);return n?`<span class="sm mu">${n} ${t('sentences')}</span>`:g.level<=topGL()?`<span class="sm" style="color:var(--warn,#d9a03f)">⚠ 0 ${t('sentences')}</span>`:`<span class="sm mu">${t('notYet')}</span>`})():gBadge(gStat(S.user.id,g.key))}${teacher?'':'<span class="chev">›</span>'}</button>${body}</div>`}
 function gramList(list,b,teacher,open){return [1,2,3].map(l=>{const L=list.filter(g=>g.level===l);if(!L.length)return '';
   if(teacher){const cl=!!(S.gLvClosed&&S.gLvClosed[l]);
@@ -1937,11 +1940,18 @@ function gramList(list,b,teacher,open){return [1,2,3].map(l=>{const L=list.filte
   return `<button type="button" class="glvh ${op?'op':''}" aria-expanded="${op}" onclick="S.gLvOpen=S.gLvOpen||{};S.gLvOpen[${l}]=!${op};if(!S.gLvOpen[${l}]&&S.gOpen&&(GB[S.gOpen]||{}).level===${l})S.gOpen=null;render()"><span class="chev">›</span><span class="grow">${t('lv'+l)}${l>myGL()?' 🔒':''}</span><span class="sm mu">${L.length}</span></button>`+(op?L.map(g=>gCard(g,b,teacher,g.level>myGL()&&!(open&&open.has(g.key)))).join(''):'')}).join('')}
 function gfsLv(l){stopAudio();S.gLv=l;S.gOpen=null;render();scrollTo(0,0)}
 function vGfs(){if(S.mode==='quiz'&&S.quiz)return vQuiz(null);if(S.mode==='glat'&&S.glat)return vGlat();
-  if(S.gLv){const l=S.gLv,L=DB.grammars.filter(g=>g.level===l),lk=l>myGL();
+  if(S.gLv){const l=S.gLv,L=DB.grammars.filter(g=>g.level===l),lk=l>myGL(),g=S.gOpen&&GB[S.gOpen];
+    if(g&&g.level===l)return `<button class="back" onclick="S.gOpen=null;render();scrollTo(0,0)">${ic('chevl',16)}${t('lv'+l)}</button>
+     <div class="v2ttl"><h1>${esc(g.judul)}</h1></div>
+     <div class="sm mu g-${g.grup}" style="margin:6px 0 14px"><i class="gdot" style="vertical-align:middle;margin-right:7px"></i>${t('grp_'+g.grup)}</div>
+     <div class="card gcard g-${g.grup} op" style="margin-top:0">${gBodyS(g,[],false)}</div>`;
     return `<button class="back" onclick="S.gLv=null;S.gOpen=null;render();scrollTo(0,0)">${ic('chevl',16)}${esc(catName('gfs'))}</button>
     <div class="v2ttl"><h1>${t('lv'+l)}</h1></div>
-    <div class="sm mu" style="margin:6px 0 14px">${L.length} ${t('gfsN')}</div>
-    ${legend()}${L.map(g=>gCard(g,null,false,lk)).join('')}`}
+    <div class="sm mu" style="margin:6px 0 12px">${L.length} ${t('gfsN')}</div>
+    ${legend()}
+    <div class="v2grp" style="margin-top:12px">${L.map(x=>`<div class="v2row g-${x.grup} ${lk?'lk':''}" ${lk?'':`onclick="gTopic('${x.key}')" role="button" tabindex="0"`}><i class="gdot"></i>
+     <div class="grow"><b>${esc(x.judul)}</b><div class="sm mu">${t('grp_'+x.grup)}</div></div>
+     ${lk?'':gBadge(gStat(S.user.id,x.key))}<span class="v2ch">${ic(lk?'lock':'chevr',16)}</span></div>`).join('')}</div>`}
   return `<div class="v2ttl"><h1>${esc(catName('gfs'))}</h1></div>
   <div class="sm mu" style="margin:6px 0 14px">${t('gfsFull')} · ${t('glYour')} <b style="color:var(--ac)">${t('lv'+myGL())}</b></div>
   <div class="v2grp"><div class="v2row" onclick="startGfsQuiz()" role="button" tabindex="0"><div class="v2ic">${ic('check',18)}</div><div class="grow"><b>${t('quiz')}</b><div class="sm mu">${t('gfsQuizSub')}</div></div><span class="v2ch">${ic('chevr',16)}</span></div></div>
