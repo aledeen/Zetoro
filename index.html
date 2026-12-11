@@ -1139,7 +1139,7 @@ const NAVI=(()=>{const W=(b,f)=>`<svg viewBox="0 0 24 24" aria-hidden="true" fil
   U='<circle cx="9" cy="8" r="3.4"/><path d="M2.8 19.6c.5-3.5 3-5.6 6.2-5.6s5.7 2.1 6.2 5.6a.8.8 0 0 1-.8.9H3.6a.8.8 0 0 1-.8-.9z"/><circle cx="17" cy="8.6" r="2.7"/><path d="M16.6 13.4c2.7-.2 4.6 1.6 4.9 4.4a.7.7 0 0 1-.7.8h-3.3"/>',
   F='M7.5 2.8h6.3a1.5 1.5 0 0 1 1.1.4l4.4 4.4a1.5 1.5 0 0 1 .4 1.1v10.8a1.7 1.7 0 0 1-1.7 1.7H7.5a1.7 1.7 0 0 1-1.7-1.7V4.5a1.7 1.7 0 0 1 1.7-1.7z';
   return{home:[W(`<path d="${H}"/>`),W(`<path d="${H}" fill="currentColor"/>`)],
-   book:[W(`<path d="${BL}"/><path d="${BR}"/>`),W(`<path d="${BL}" fill="currentColor"/><path d="${BR}" fill="currentColor"/>`)],
+   book:[W(`<path d="${BL}"/><path d="${BR}"/>`),W(`<path d="${BL}" fill="currentColor"/><path d="${BR}" fill="currentColor"/><path d="M12 7.2V19.6" stroke="var(--bg)" stroke-width="1.5"/>`)],
    chart:[W(C),W('<rect x="2.8" y="11.3" width="6" height="9.9" rx="2" fill="currentColor" stroke="none"/><rect x="9" y="2.8" width="6" height="18.4" rx="2" fill="currentColor" stroke="none"/><rect x="15.2" y="7.3" width="6" height="13.9" rx="2" fill="currentColor" stroke="none"/><path d="M8.5 21V12M14.9 21V8" stroke="var(--bg)" stroke-width="1.2"/>')],
    me:[W('<circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20.3c.5-3.8 3.3-6.1 7.2-6.1s6.7 2.3 7.2 6.1a.8.8 0 0 1-.8.9H5.6a.8.8 0 0 1-.8-.9z"/>'),W('<circle cx="12" cy="8.2" r="3.7" fill="currentColor"/><path d="M4.8 20.3c.5-3.8 3.3-6.1 7.2-6.1s6.7 2.3 7.2 6.1a.8.8 0 0 1-.8.9H5.6a.8.8 0 0 1-.8-.9z" fill="currentColor"/>')],
    users:[W(U),W(U.replace(/<circle /g,'<circle fill="currentColor" ').replace('<path d="M2.8','<path fill="currentColor" d="M2.8'))],
