@@ -480,8 +480,9 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .lg.go .lg-sheet>:nth-child(2){animation-delay:.6s}.lg.go .lg-sheet>:nth-child(3){animation-delay:.67s}.lg.go .lg-sheet>:nth-child(4){animation-delay:.74s}.lg.go .lg-sheet>:nth-child(5){animation-delay:.81s}.lg.go .lg-sheet>:nth-child(6){animation-delay:.88s}.lg.go .lg-sheet>:nth-child(7){animation-delay:.95s}.lg.go .lg-sheet>:nth-child(8){animation-delay:1s}
 .lg-sheet.lgsw .lg-fs>*{animation:lgFadeUp .4s both}.lg-sheet.lgsw .lg-fs>:nth-child(2){animation-delay:.05s}.lg-sheet.lgsw .lg-fs>:nth-child(3){animation-delay:.1s}.lg-sheet.lgsw .lg-fs>:nth-child(4){animation-delay:.15s}.lg-sheet.lgsw .lg-fs>:nth-child(5){animation-delay:.2s}
 .lg h1 .hl{white-space:nowrap}.lg h1 sup{font-size:.5em;vertical-align:.95em;line-height:0;margin-left:1px}
-.lg h1.out .hl>span{animation:lgSink .45s cubic-bezier(.5,0,.75,0) both!important}
-.lg h1.in .hl>span{animation:lgRise .9s cubic-bezier(.2,.9,.25,1) both}
+.lg h1.out .hl>span{animation:lgFadeO .42s ease both!important}
+.lg h1.in .hl>span{animation:lgFadeI .7s ease both}
+@keyframes lgFadeO{from{opacity:1}to{opacity:0}}@keyframes lgFadeI{from{opacity:0}to{opacity:1}}
 .lg h1.in em{animation:lgMark .8s .75s cubic-bezier(.6,0,.2,1) both}
 @keyframes lgSink{from{transform:none;opacity:1}to{transform:translateY(-105%);opacity:0}}
 .whyq{text-align:center;margin:10px 0 8px;font-size:15px}.whyt{width:100%;min-height:84px;resize:vertical;line-height:1.5;font-family:inherit;font-size:15px}
