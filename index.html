@@ -808,6 +808,8 @@ main{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.toast{bottom:calc(
 
 .v2ttl-r{display:flex;align-items:center;justify-content:space-between;gap:12px}.v2ttl-r .v2weak{margin:0;flex-shrink:0}
 .v2weak{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 9px;border:0;border-radius:99px;background:var(--warn);color:var(--bg);font:inherit;font-size:14px;font-weight:700;cursor:pointer;flex-shrink:0;transition:transform .12s}.v2weak:active{transform:scale(.92)}
+
+.v2row.tap{background:var(--acs)!important}.v2row.tap .v2ic{background:var(--ac);color:var(--bg)}.v2row.tap b{color:var(--ac)}.v2ic{transition:background .15s,color .15s}
 </style>
 </head>
 <body>
@@ -1307,7 +1309,7 @@ function vHome(){
   return `<div class="lgq"><div class="lg-kick">${esc(lgDate())}</div><h1 id="lgH">${lgHead(S.lgSlide||0,0)}</h1>${lgDots()}</div>
   <div class="v2lbl"><span>${t('v2cats')}</span></div>
   <div class="v2grp">${stuCats().map(c=>{const op=catOpen(c.k);
-    return `<div class="v2row ${op?'':'lk'}" ${op?`onclick="setCat('${c.k}')" role="button" tabindex="0"`:'aria-disabled="true"'}><div class="v2ic">${ic(c.ic,18)}</div><div class="grow"><b>${esc(c.name)}</b><div class="sm mu">${op?catSub(c.k):t('soon')}</div></div>
+    return `<div class="v2row ${op?'':'lk'}" ${op?`onclick="if(this.classList.contains('tap'))return;this.classList.add('tap');setTimeout(()=>setCat('${c.k}'),170)" role="button" tabindex="0"`:'aria-disabled="true"'}><div class="v2ic">${ic(c.ic,18)}</div><div class="grow"><b>${esc(c.name)}</b><div class="sm mu">${op?catSub(c.k):t('soon')}</div></div>
     <span class="v2ch">${ic(op?'chevr':'lock',16)}</span></div>`}).join('')}</div>`}
 function weakList(s){const out=[];DB.babs.forEach(b=>{if(!(s.unlocked||{})[b.id]||!b.words.length)return;const ws=b.words.slice(0,maxOpenOf(s,b)*20).filter(w=>st(s,w)==='belum');if(ws.length)out.push([b,ws])});return out}
 function weakRows(s,g,edit){return g.map(([b,ws])=>`<div class="v2lbl"><span>${esc(b.nama)}</span><span>${ws.length} ${t('words')}</span></div><div class="wl${edit?'':' scw'+(trGet()?' trall':'')}">${ws.map(w=>{const i=b.words.indexOf(w);return `<div class="wi belum"><span class="no">${i+1}</span>${edit?`<div class="grow"><b>${kw(w)}</b> <span class="sm mu">· ${esc(w.arti)}</span><div class="sm mu ex">“${cs(w)}”</div>${w.contoh_arti?`<div class="sm" style="color:var(--ac)">${esc(w.contoh_arti)}</div>`:''}</div>
