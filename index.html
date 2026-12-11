@@ -1290,7 +1290,7 @@ async function doSetup(){const n=$('sn').value.trim(),e=$('u').value.trim().toLo
     const{data,error}=await sb.auth.signInWithPassword({email:e,password:p});if(error)throw error;S.needSetup=false;await enterApp(data.session)});
   if(S.user)welcome();render()}
 async function doSignOut(){presStop();clearInterval(S.frIv);DB.friends=[];S.fRes=undefined;S.fq='';try{await sb.auth.signOut()}catch(e){}Object.assign(S,{user:null,role:null,view:'login',lgU:'',lgN:''});DB.babs=[];DB.students=[]}
-async function logout(){if(!await ask(t('askLogout'),t('askLogoutMsg'),t('logout'),true))return;stopAudio();S.open={};S.mq='';await doSignOut();S.err='';S.anim=true;render()}
+async function logout(){if(!await ask(t('askLogout'),t('askLogoutMsg'),t('logout'),true))return;stopAudio();S.selRow={};S.open={};S.mq='';await doSignOut();S.err='';S.anim=true;render()}
 
 /* ---------- student home ---------- */
 const CATS0=[{k:'vocab',ic:'cards',n:'catVocab'},{k:'gfs',ic:'gram',n:'gfs'},{k:'pron',ic:'spk',n:'catPron'},{k:'speak',ic:'mic',n:'catSpeak'},{k:'grammar',ic:'book',n:'grammarPlain'}];
@@ -1309,7 +1309,7 @@ function vHome(){
   return `<div class="lgq"><div class="lg-kick">${esc(lgDate())}</div><h1 id="lgH">${lgHead(S.lgSlide||0,0)}</h1>${lgDots()}</div>
   <div class="v2lbl"><span>${t('v2cats')}</span></div>
   <div class="v2grp">${stuCats().map(c=>{const op=catOpen(c.k);
-    return `<div class="v2row ${op?'':'lk'}" ${op?`onclick="if(this.classList.contains('tap'))return;this.classList.add('tap');setTimeout(()=>setCat('${c.k}'),170)" role="button" tabindex="0"`:'aria-disabled="true"'}><div class="v2ic">${ic(c.ic,18)}</div><div class="grow"><b>${esc(c.name)}</b><div class="sm mu">${op?catSub(c.k):t('soon')}</div></div>
+    return `<div class="v2row ${op?'':'lk'}${selOn('home',c.k)}" ${op?`onclick="tapSel(this,'home','${c.k}',()=>setCat('${c.k}'))" role="button" tabindex="0"`:'aria-disabled="true"'}><div class="v2ic">${ic(c.ic,18)}</div><div class="grow"><b>${esc(c.name)}</b><div class="sm mu">${op?catSub(c.k):t('soon')}</div></div>
     <span class="v2ch">${ic(op?'chevr':'lock',16)}</span></div>`}).join('')}</div>`}
 function weakList(s){const out=[];DB.babs.forEach(b=>{if(!(s.unlocked||{})[b.id]||!b.words.length)return;const ws=b.words.slice(0,maxOpenOf(s,b)*20).filter(w=>st(s,w)==='belum');if(ws.length)out.push([b,ws])});return out}
 function weakRows(s,g,edit){return g.map(([b,ws])=>`<div class="v2lbl"><span>${esc(b.nama)}</span><span>${ws.length} ${t('words')}</span></div><div class="wl${edit?'':' scw'+(trGet()?' trall':'')}">${ws.map(w=>{const i=b.words.indexOf(w);return `<div class="wi belum"><span class="no">${i+1}</span>${edit?`<div class="grow"><b>${kw(w)}</b> <span class="sm mu">· ${esc(w.arti)}</span><div class="sm mu ex">“${cs(w)}”</div>${w.contoh_arti?`<div class="sm" style="color:var(--ac)">${esc(w.contoh_arti)}</div>`:''}</div>
@@ -1325,9 +1325,11 @@ function vVlist(){const s=S.user;const list=DB.babs.filter(b=>b.words.length);if
   <div class="v2lbl"><span>${t('yourBabs')}</span><span>${list.length} ${t('v2babs')}</span></div>
   ${list.length?`<div class="v2grp">${list.map((b,i)=>{const open=s.unlocked[b.id];const tot=b.words.length;
     const h=open?b.words.filter(w=>st(s,w)==='hafal').length:0,pc=tot?Math.round(h/tot*100):0;
-    return `<div class="v2row ${open?'':'lk'}" ${open?`onclick="openBab(${b.id})" role="button" tabindex="0"`:''}><div class="v2n">${i+1}</div><div class="grow"><b>${esc(b.nama)}</b>
+    return `<div class="v2row ${open?'':'lk'}${selOn('vlist',b.id)}" ${open?`onclick="tapSel(this,'vlist',${b.id},()=>openBab(${b.id}))" role="button" tabindex="0"`:''}><div class="v2n">${i+1}</div><div class="grow"><b>${esc(b.nama)}</b>
     <div class="sm mu">${open?`${t('paket')} ${Math.min(open,pakets(b))} ${t('of')} ${pakets(b)} · ${h}/${tot} ${t('mastered')}`:t('locked')}</div></div>
     ${open?`<span class="v2pc ${pc?'on':''}">${pc}%</span><span class="v2ch">${ic('chevr',16)}</span>`:`<span class="v2ch">${ic('lock',16)}</span>`}</div>`}).join('')}</div>`:`<div class="v2grp v2pad mu">${t('noBabs')}</div>`}`}
+function selOn(sc,k){return S.selRow&&S.selRow[sc]===k?' tap':''}
+function tapSel(el,sc,k,fn){if(S._tapT)return;S.selRow=S.selRow||{};document.querySelectorAll('.v2row.tap').forEach(x=>x.classList.remove('tap'));el.classList.add('tap');S.selRow[sc]=k;S._tapT=setTimeout(()=>{S._tapT=null;fn()},170)}
 function goHome(){stopAudio();S.vWeak=false;S.view='home';S.mode='menu';S.fPrev=null;render();scrollTo(0,0)}
 function goMe(){stopAudio();S.pEdit=false;S.fPrev=null;S.view='me';S.mode='menu';render();scrollTo(0,0)}
 function ucf(x){return x?x.charAt(0).toUpperCase()+x.slice(1):x}
@@ -2057,15 +2059,15 @@ function vGfs(){if(S.mode==='quiz'&&S.quiz)return vQuiz(null);if(S.mode==='glat'
     <div class="v2ttl"><h1>${t('lv'+l)}</h1></div>
     <div class="sm mu" style="margin:6px 0 12px">${L.length} ${t('gfsN')}</div>
     ${legend()}
-    <div class="v2grp" style="margin-top:12px">${L.map(x=>`<div class="v2row g-${x.grup} ${lk?'lk':''}" ${lk?'':`onclick="gTopic('${x.key}')" role="button" tabindex="0"`}><i class="gdot"></i>
+    <div class="v2grp" style="margin-top:12px">${L.map(x=>`<div class="v2row g-${x.grup} ${lk?'lk':''}${selOn('gfst',x.key)}" ${lk?'':`onclick="tapSel(this,'gfst','${x.key}',()=>gTopic('${x.key}'))" role="button" tabindex="0"`}><i class="gdot"></i>
      <div class="grow"><b>${esc(x.judul)}</b><div class="sm mu">${t('grp_'+x.grup)}</div></div>
      ${lk?'':gBadge(gStat(S.user.id,x.key))}<span class="v2ch">${ic(lk?'lock':'chevr',16)}</span></div>`).join('')}</div>`}
   return `<div class="v2ttl"><h1>${esc(catName('gfs'))}</h1></div>
   <div class="sm mu" style="margin:6px 0 14px">${t('gfsFull')} · ${t('glYour')} <b style="color:var(--ac)">${t('lv'+myGL())}</b></div>
-  <div class="v2grp"><div class="v2row" onclick="startGfsQuiz()" role="button" tabindex="0"><div class="v2ic">${ic('check',18)}</div><div class="grow"><b>${t('quiz')}</b><div class="sm mu">${t('gfsQuizSub')}</div></div><span class="v2ch">${ic('chevr',16)}</span></div></div>
+  <div class="v2grp"><div class="v2row${selOn('gfsl','q')}" onclick="tapSel(this,'gfsl','q',startGfsQuiz)" role="button" tabindex="0"><div class="v2ic">${ic('check',18)}</div><div class="grow"><b>${t('quiz')}</b><div class="sm mu">${t('gfsQuizSub')}</div></div><span class="v2ch">${ic('chevr',16)}</span></div></div>
   <div class="v2lbl"><span>${t('pLevels')}</span><span>${DB.grammars.length} ${t('gfsN')}</span></div>
   <div class="v2grp">${[1,2,3].map(l=>{const L=DB.grammars.filter(g=>g.level===l);if(!L.length)return '';const lk=l>myGL();
-    return `<div class="v2row ${lk?'lk':''}" ${lk?'':`onclick="gfsLv(${l})" role="button" tabindex="0"`}><div class="v2n">${l}</div><div class="grow"><b>${t('lv'+l)}</b>
+    return `<div class="v2row ${lk?'lk':''}${selOn('gfsl',l)}" ${lk?'':`onclick="tapSel(this,'gfsl',${l},()=>gfsLv(${l}))" role="button" tabindex="0"`}><div class="v2n">${l}</div><div class="grow"><b>${t('lv'+l)}</b>
     <div class="sm mu">${lk?t('locked'):`${L.length} ${t('gfsN')}`}</div></div>
     <span class="v2ch">${ic(lk?'lock':'chevr',16)}</span></div>`}).join('')}</div>`}
 function vGram(b){const inB=bGrams(b),list=S.gAll?DB.grammars:inB;
