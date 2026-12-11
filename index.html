@@ -412,7 +412,7 @@ html.lgv[data-theme=light],html.lgv[data-theme=light] body{background:#fff}
 .lg-pill:active,.lg-th:active{transform:scale(.94)}
 .lg-kick{margin-top:30px;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--lgac);font-weight:700;display:flex;align-items:center;gap:10px}
 .lg-kick:after{content:"";flex:1;height:1px;background:var(--lgfb);transform-origin:left}
-.lg h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;line-height:1.04;font-weight:700;margin:10px 0 0;letter-spacing:-1.2px}
+.lg h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;line-height:1.04;font-weight:700;margin:10px 0 0;letter-spacing:-1.2px;min-width:0;max-width:100%;box-sizing:border-box}
 .lg h1 .hl{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}.lg h1 .hl>span{display:inline-block}
 .lg h1 em{color:var(--lgac);font-style:italic;background:linear-gradient(var(--lghl),var(--lghl)) no-repeat 0 86%/100% .26em}
 .lg-stack{position:relative;flex-shrink:0;height:138px;margin:26px 12px auto;max-height:138px;perspective:1100px}
@@ -601,7 +601,7 @@ button.back:hover{border:0;color:var(--ac);opacity:.75}button.back:active{transf
  .toast{bottom:28px}
  /* login dibagi dua */
  html.lgv .lg{flex-direction:row;height:100%;min-height:560px}
- .lg-top{flex:1 1 55%;position:relative;justify-content:center;padding:96px 7vw 56px}
+ .lg-top{flex:1 1 55%;min-width:0;position:relative;justify-content:center;padding:96px 7vw 56px}
  .lg-bar{position:absolute;top:28px;left:7vw;right:7vw}
  .lg h1{font-size:clamp(44px,4.6vw,64px)}
  .lg-stack{width:min(100%,440px);height:150px;max-height:150px;margin:44px 12px 0}
@@ -1199,7 +1199,12 @@ function lgDots(){const n=lgHeads().length,i=((S.lgSlide||0)%n+n)%n;if(n<2)retur
 function lgRun(){const a=document.querySelector('#lgDots .act');if(!a)return;a.classList.remove('run');void a.offsetWidth;a.classList.add('run')}
 // judul selalu 2 baris: kalimat yang terlalu lebar dikecilkan sedikit agar kartu tidak turun
 function lgFit(){const h=$('lgH');if(!h)return;h.style.fontSize='';const base=parseFloat(getComputedStyle(h).fontSize);
-  h.style.minHeight=(base*1.04*2+base*.06)+'px';let mx=0;h.querySelectorAll('.hl>span').forEach(x=>{mx=Math.max(mx,x.scrollWidth)});
+  h.style.minHeight=(base*1.04*2+base*.06)+'px';
+  // ukur SEMUA kalimat, lalu pakai satu ukuran huruf untuk semuanya, supaya tidak berubah ukuran saat berganti
+  const m=document.createElement('div');m.setAttribute('aria-hidden','true');
+  m.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;pointer-events:none';
+  m.innerHTML=lgHeads().map(x=>x.split('<br>').map(l=>`<span style="display:inline-block">${l}</span><br>`).join('')).join('');
+  h.appendChild(m);let mx=0;m.querySelectorAll('span').forEach(x=>{mx=Math.max(mx,x.scrollWidth)});m.remove();
   const av=h.clientWidth;if(mx>av)h.style.fontSize=Math.max(22,base*av/mx*.98).toFixed(1)+'px'}
 addEventListener('resize',()=>{if(S.view==='login')lgFit()});
 function lgSetDot(i,wrap){const a=document.querySelector('#lgDots .act'),n=lgHeads().length;if(!a)return;
