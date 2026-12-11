@@ -803,8 +803,8 @@ button.back:hover{border:0;color:var(--ac);opacity:.75}button.back:active{transf
 
 @media (max-width:899px){
 .bnav{left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));padding:2px 6px;border:1px solid var(--line);border-radius:26px;background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 8px 28px rgba(0,0,0,.18)}
-.bnav{padding:5px}.bnav>div{gap:4px}.bnav button{padding:7px 4px 8px;border-radius:21px;transition:background .2s,color .2s}.bnav button.on{background:var(--acs)}
-main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}.toast{bottom:calc(96px + env(safe-area-inset-bottom))}[data-theme=light] .bnav{box-shadow:0 8px 28px rgba(60,40,20,.14)}}
+.bnav{padding:4px;bottom:calc(10px + env(safe-area-inset-bottom))!important}.bnav>div{gap:4px}.bnav svg{width:22px;height:22px}.bnav button>span{display:none}.bnav button{padding:9px 4px;gap:0;border-radius:18px;transition:background .2s,color .2s}.bnav button.on{background:var(--acs)}
+main{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.toast{bottom:calc(66px + env(safe-area-inset-bottom))}[data-theme=light] .bnav{box-shadow:0 8px 28px rgba(60,40,20,.14)}}
 </style>
 </head>
 <body>
@@ -1150,7 +1150,7 @@ function renderNav(){let items=[];
     items=[['home',t('home2'),"goHome()",S.view==='home'],['book',t('learn'),"navLearn()",inB||S.view==='vlist'||S.view==='gfs'],['me',t('profil'),"goMe()",S.view==='me']]}
   else if(S.role==='teacher'&&S.view==='admin')items=[['home',t('summary'),"aTab('sum')",S.aTab==='sum'||S.aTab==='grade'],['users',t('students'),"aTab('stu')",S.aTab==='stu'],['file',t('material'),"aTab('mat')",S.aTab==='mat'||S.aTab==='gram']];
   $('bnav').style.display=items.length?'':'none';
-  $('bnavIn').innerHTML=items.map(([ic,l,fn,on])=>`<button class="${on?'on':''}" onclick="${fn}" ${on?'aria-current="page"':''}>${NAVI[ic]?NAVI[ic][on?1:0]:icon[ic]}<span>${l}</span></button>`).join('')}
+  $('bnavIn').innerHTML=items.map(([ic,l,fn,on])=>`<button class="${on?'on':''}" onclick="${fn}" aria-label="${l}" ${on?'aria-current="page"':''}>${NAVI[ic]?NAVI[ic][on?1:0]:icon[ic]}<span>${l}</span></button>`).join('')}
 
 /* ---------- login ---------- */
 function emblem(){return `<svg class="emb" width="88" height="88" viewBox="0 0 88 88" aria-label="Zetoro">
