@@ -800,6 +800,11 @@ button.back:hover{border:0;color:var(--ac);opacity:.75}button.back:active{transf
 [data-theme=light] .in-go{background:rgba(255,255,255,.14);color:#F4EFE9;border-color:rgba(255,255,255,.26);box-shadow:0 8px 24px rgba(0,0,0,.35)}
 [data-theme=light] .in-ar{background:var(--a);color:#24130A}
 [data-theme=light] .in-go.last{background:var(--a);color:#24130A;border-color:transparent}[data-theme=light] .in-go.last .in-ar{background:#1A0F08;color:var(--a)}}
+
+@media (max-width:899px){
+.bnav{left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));padding:2px 6px;border:1px solid var(--line);border-radius:26px;background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.bnav{padding:5px}.bnav>div{gap:4px}.bnav button{padding:7px 4px 8px;border-radius:21px;transition:background .2s,color .2s}.bnav button.on{background:var(--acs)}
+main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}.toast{bottom:calc(96px + env(safe-area-inset-bottom))}[data-theme=light] .bnav{box-shadow:0 8px 28px rgba(60,40,20,.14)}}
 </style>
 </head>
 <body>
