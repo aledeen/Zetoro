@@ -803,8 +803,8 @@ button.back:hover{border:0;color:var(--ac);opacity:.75}button.back:active{transf
 
 @media (max-width:899px){
 .bnav{left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));padding:2px 6px;border:1px solid var(--line);border-radius:26px;background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 8px 28px rgba(0,0,0,.18)}
-.bnav{padding:4px;bottom:calc(10px + env(safe-area-inset-bottom))!important}.bnav>div{gap:4px}.bnav svg{width:22px;height:22px}.bnav button>span{display:none}.bnav button{padding:9px 4px;gap:0;border-radius:18px;transition:background .2s,color .2s}.bnav button.on{background:var(--acs)}
-main{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.toast{bottom:calc(66px + env(safe-area-inset-bottom))}[data-theme=light] .bnav{box-shadow:0 8px 28px rgba(60,40,20,.14)}}
+.bnav{padding:4px;bottom:calc(22px + env(safe-area-inset-bottom))!important}.bnav>div{gap:4px}.bnav svg{width:22px;height:22px}.bnav button>span{display:none}.bnav button{padding:9px 4px;gap:0;border-radius:18px;transition:background .2s,color .2s}.bnav button.on{background:var(--acs)}
+main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}.toast{bottom:calc(80px + env(safe-area-inset-bottom))}[data-theme=light] .bnav{box-shadow:0 8px 28px rgba(60,40,20,.14)}}
 
 .v2ttl-r{display:flex;align-items:center;justify-content:space-between;gap:12px}.v2ttl-r .v2weak{margin:0;flex-shrink:0}
 .v2weak{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 9px;border:0;border-radius:99px;background:var(--warn);color:var(--bg);font:inherit;font-size:14px;font-weight:700;cursor:pointer;flex-shrink:0;transition:transform .12s}.v2weak:active{transform:scale(.92)}
@@ -1290,7 +1290,7 @@ async function doSetup(){const n=$('sn').value.trim(),e=$('u').value.trim().toLo
     const{data,error}=await sb.auth.signInWithPassword({email:e,password:p});if(error)throw error;S.needSetup=false;await enterApp(data.session)});
   if(S.user)welcome();render()}
 async function doSignOut(){presStop();clearInterval(S.frIv);DB.friends=[];S.fRes=undefined;S.fq='';try{await sb.auth.signOut()}catch(e){}Object.assign(S,{user:null,role:null,view:'login',lgU:'',lgN:''});DB.babs=[];DB.students=[]}
-async function logout(){if(!await ask(t('askLogout'),t('askLogoutMsg'),t('logout'),true))return;stopAudio();S.selRow={};S.open={};S.mq='';await doSignOut();S.err='';S.anim=true;render()}
+async function logout(){if(!await ask(t('askLogout'),t('askLogoutMsg'),t('logout'),true))return;stopAudio();S.open={};S.mq='';await doSignOut();S.err='';S.anim=true;render()}
 
 /* ---------- student home ---------- */
 const CATS0=[{k:'vocab',ic:'cards',n:'catVocab'},{k:'gfs',ic:'gram',n:'gfs'},{k:'pron',ic:'spk',n:'catPron'},{k:'speak',ic:'mic',n:'catSpeak'},{k:'grammar',ic:'book',n:'grammarPlain'}];
