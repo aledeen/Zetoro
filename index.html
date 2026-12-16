@@ -134,7 +134,7 @@ header{position:sticky}.memenu{position:fixed;top:58px;right:max(12px,calc(50vw 
 .pe-nm{display:flex;align-items:center;gap:6px}.pe-pen{border:0;background:none;color:var(--mu);padding:4px;margin:-4px 0;border-radius:8px;cursor:pointer;display:grid;place-items:center}.pe-pen:hover,.pe-pen.on{color:var(--ac)}.pe-pen .svi{vertical-align:0}
 .pedit{display:flex;flex-direction:column;gap:8px;margin-top:14px}.pe-acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}.pedit .bio-ed{margin-top:0}.pe-done{align-self:flex-end;margin-top:4px}
 .sbio{font-style:italic;color:var(--tx);opacity:.85;margin-top:1px}.me-ed input{padding:7px 10px}
-.rav{position:relative;flex-shrink:0}.rav>svg{position:absolute;inset:0}.rav-in{position:absolute;inset:7px;display:grid;place-items:center}
+.rav{position:relative;flex-shrink:0}.rav>svg{position:absolute;inset:0}.rav-in{position:absolute;inset:0;display:grid;place-items:center}
 .rav-in .avi{border:none}.rav-lv{position:absolute;right:-3px;bottom:-3px;background:var(--ac);color:var(--on);font-size:10px;font-weight:700;border-radius:9px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px;border:2px solid var(--card)}
 .lnk{background:none;border:none;color:var(--mu);cursor:pointer;padding:2px;vertical-align:middle}.lnk:hover{color:var(--ac)}
 .lbx{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:fadeIn .16s;cursor:zoom-out}
@@ -932,7 +932,7 @@ async function signFotos(){const ppl=[S.user,...DB.students,...(DB.friends||[])]
   try{const{data}=await sb.storage.from('avatars').createSignedUrls(paths,60*60*24);(data||[]).forEach(d=>{if(d.signedUrl)FOTO[d.path]=d.signedUrl})}catch(e){console.warn(e)}}
 function avatar(p,size=32){const url=p&&p.foto&&FOTO[p.foto];const ch=esc(((p&&p.nama)||'?').trim().charAt(0).toUpperCase());
   return url?`<img class="avi" src="${esc(url)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px">`:`<span class="avi avt" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.42)}px">${ch}</span>`}
-function ringAv(p,pct,lvl,size=52){return `<div class="rav" style="width:${size}px;height:${size}px">${ring(pct,'',size)}<div class="rav-in">${avatar(p,size-14)}</div><span class="rav-lv">${lvl}</span></div>`}
+function ringAv(p,pct,lvl,size=52){return `<div class="rav" style="width:${size}px;height:${size}px"><div class="rav-in">${avatar(p,size)}</div><span class="rav-lv">${lvl}</span></div>`}
 function toggleMe(e){e.stopPropagation();S.me=!S.me;S.meEdit=false;S.meWa=false;S.meBio=false;renderMe()}
 document.addEventListener('click',e=>{if(S.me&&!e.target.closest('#meMenu')&&!e.target.closest('#meBtn')&&!e.target.closest('#setBtn')){S.me=false;S.meEdit=false;S.meBio=false;renderMe()}});
 function renderMe(){const m=$('meMenu');if(!S.user||!S.me){m.style.display='none';return}const u=S.user,tch=S.role==='teacher';
@@ -1363,7 +1363,7 @@ function vMe(){const s=S.user,n=hafalCount(s),L=lvlOf(n);
     const sub=c.k==='vocab'?`${open.length} ${t('v2babs')}`:(c.k==='gfs'?`${gn} ${t('gfsN')}`:t('soon'));
     const pct=c.k==='vocab'?(tot?Math.round(n/tot*100):0):(c.k==='gfs'&&gn?Math.round(DB.grammars.filter(g=>g.level<=gl).filter(g=>{const x=gStat(s.id,g.key);return x&&x.total>=5&&x.benar/x.total>=.8}).length/gn*100):null);
     return `<button class="ptile ${on?'on':''} ${op?'':'lk'}" ${op?`onclick="pCat('${c.k}')" aria-expanded="${on}"`:'disabled'}>
-     <span class="pt-h"><span class="pt-n">${ic(c.ic,13)}</span>${pct===null?'':`<span class="pt-p ${pct?'on':''}">${pct}%</span>`}${op?'':`<span class="pt-p">${ic('lock',13)}</span>`}</span>
+     <span class="pt-h"><span class="pt-n">${ic(c.ic,13)}</span>${op?'':`<span class="pt-p">${ic('lock',13)}</span>`}</span>
      <b>${esc(c.name)}</b><span class="sm mu">${sub}</span></button>`}).join('')}</div>
   ${sel==='vocab'?`${(c=>`<div class="stats" style="margin-top:14px"><div class="stat"><b>${c.h}</b><span>${ucf(t('vcH'))}</span></div><div class="stat"><b>${c.bl}</b><span>${ucf(t('vcB'))}</span></div><div class="stat"><b>${c.op}</b><span>${ucf(t('vcO'))}</span></div></div>`)(vCnt(s))}<div class="v2lbl"><span>${t('pBabs')}</span><span>${n}/${tot} ${t('mastered')}</span></div>
    ${open.length?`<div class="v2grp">${open.map(b=>{const mx=maxOpenOf(s,b),ws=b.words.slice(0,mx*20),h=ws.filter(w=>st(s,w)==='hafal').length,pc=ws.length?Math.round(h/ws.length*100):0;
