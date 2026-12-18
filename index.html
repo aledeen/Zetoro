@@ -179,7 +179,7 @@ textarea.agrow{resize:none;overflow:hidden;min-height:44px;line-height:1.45}
 .gch .chev{color:var(--mu);transition:transform .2s}.gcard.op .gch .chev{transform:rotate(90deg)}
 .glvh{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:18px 2px 10px;font:inherit;font-size:20px;font-weight:700;color:var(--tx);cursor:pointer;text-align:left}
 .glvh .chev{color:var(--ac);font-size:22px;width:12px;text-align:center;transition:transform .2s}.glvh.op .chev{transform:rotate(90deg)}
-.gch .chl{color:var(--ac);font-size:18px;font-weight:600;width:10px;text-align:center;margin-right:-2px}.gbody{padding:0 14px 14px;border-top:1px solid var(--line)}.gbody p{line-height:1.55}
+.gch .chl{color:var(--ac);font-size:18px;font-weight:600;width:10px;text-align:center;margin-right:-2px}.gbody{padding:0 14px 14px;border-top:1px solid var(--line)}.gbody p{line-height:1.55}.gbody p.sm{white-space:pre-line}
 .gex div{margin:4px 0;font-size:13.5px}.gex .mini{padding:2px 6px;margin-left:4px}
 .tgw{border:1px dashed var(--line);border-radius:10px;padding:10px;margin:-4px 0 12px}
 .toks{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.tok{background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:13px;cursor:pointer}
@@ -2036,7 +2036,7 @@ function cleanMarks(c,marks){let r=markRanges(c,marks).map(x=>x.m);while(r.lengt
 const pageKey=()=>[S.view,S.tab,S.mode,S.bab,S.aTab].join('|');
 function closeTip(force){const d=$('gtip');if(!d)return;if(d.dataset.moved&&!force)return;if(d.querySelector('.talking'))stopAudio();d.remove()}
 function gTip(e,key){e.stopPropagation();const g=GB[key];if(!g)return;closeTip();const el=e.currentTarget,d=document.createElement('div');d.className='gtip g-'+g.grup;d.id='gtip';
-  const ex=(g.contoh||'').split('\n').filter(Boolean)[0];d.onclick=ev=>ev.stopPropagation();
+  const ex=(g.contoh||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean)[0];d.onclick=ev=>ev.stopPropagation();
   d.innerHTML=`<div class="gt-grip" aria-hidden="true"></div><div class="gt-h"><i class="gdot"></i><b>${esc(g.judul)}</b><span class="lvb">${t('lv'+g.level)}</span><button type="button" class="gt-x" aria-label="${t('close')}" onclick="event.stopPropagation();stopAudio();closeTip(true)">${ic('x',14)}</button></div><p>${esc(g.penjelasan)}</p>${g.rumus?`<div class="rumus">${esc(g.rumus)}</div>`:''}${ex?`<div class="sm mu">“${esc(ex)}”</div>`:''}<div style="margin-top:8px">${explBtn(key,1,'','sm3')}</div><button class="lnk2" onclick="stopAudio();closeTip(true);openGram('${key}')">${t('seeFull')} ›</button>`;
   d.dataset.page=pageKey();document.body.appendChild(d);tipY=scrollY;const vw=innerWidth,w=Math.min(320,vw-24);d.style.width=w+'px';const rc=el.getBoundingClientRect(),h=d.offsetHeight;
   d.style.left=Math.max(12,Math.min(vw-w-12,rc.left+rc.width/2-w/2))+'px';d.style.top=(rc.bottom+8+h<innerHeight?rc.bottom+8:Math.max(12,rc.top-h-8))+'px';tipDrag(d)}
@@ -2073,7 +2073,7 @@ function vGlat(){const G=S.glat,g=GB[G.key]||{judul:G.key,grup:'other'};const ba
     <p class="mu sm" style="margin:12px 0 6px">${t('qGram')}</p>${gramBody(q,'glPick','glCheck')}${q.answered?`<button class="btn" style="margin-top:12px" onclick="glNext()">${G.i<G.qs.length-1?t('next'):t('finish')}</button>`:''}`}
 function gUse(key){let n=0;DB.babs.forEach(b=>b.words.forEach(w=>{if((w.tanda||[]).some(m=>m.g===key))n++}));return n}
 function gBodyS(g,ex,teacher){return `<div class="gbody"><p>${esc(g.penjelasan)}</p>${g.rumus?`<div class="rumus">${esc(g.rumus)}</div>`:''}${g.detail?`<p class="sm">${esc(g.detail)}</p>`:''}
-    ${g.contoh?`<div class="gex">${g.contoh.split('\n').filter(Boolean).map(x=>`<div>“${esc(x)}”<button class="mini" aria-label="${t('listen')}" onclick="speak('${jsq(x)}',.85,this)">${ic('spk',13)}</button></div>`).join('')}</div>`:''}
+    ${g.contoh?`<div class="gex">${g.contoh.split(/\r?\n/).filter(Boolean).map(x=>`<div>“${esc(x)}”<button class="mini" aria-label="${t('listen')}" onclick="speak('${jsq(x)}',.85,this)">${ic('spk',13)}</button></div>`).join('')}</div>`:''}
     ${ex&&ex.length?`<div class="tag" style="margin-top:12px">${t('inThisBab')}</div>${ex.map(w=>`<div class="sm" style="margin:4px 0">“${cs(w)}”</div>`).join('')}`:''}
     ${gVoice(g)}
     ${!teacher?(()=>{const st=gStat(S.user.id,g.key);return `${st?`<div class="glat-row"><span class="sm mu">${t('gramQuizScore')}: ${st.benar}/${st.total}</span></div>`:''}${waBtn(waGram(g),'full')}`})():''}</div>`}
