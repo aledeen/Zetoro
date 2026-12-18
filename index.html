@@ -1721,9 +1721,9 @@ function gForm(g){const p=g?'ge':'gf',v=k=>esc(g?g[k]:'');
   return `<div class="${g?'gbody':''}" style="${g?'padding-top:12px':''}"><div class="field"><label>${t('gTitle')}</label><input id="${p}_j" value="${v('judul')}" placeholder="Simple Present"></div>
   <div class="row" style="gap:8px"><div class="field grow"><label>${t('gLevel')}</label><select id="${p}_l">${[1,2,3].map(l=>`<option value="${l}" ${g&&g.level===l?'selected':''}>${t('lv'+l)}</option>`).join('')}</select></div>
   <div class="field grow"><label>${t('gGroup')}</label><select id="${p}_g">${GRP.map(x=>`<option value="${x}" ${g&&g.grup===x?'selected':''}>${t('grp_'+x)}</option>`).join('')}</select></div></div>
-  <div class="field"><label>${t('gFormula')}</label><textarea id="${p}_r" rows="1" class="agrow" maxlength="600" placeholder="he/she/it + verb-s" oninput="agrow(this)">${v('rumus')}</textarea></div>
+  <div class="field"><label>${t('gFormula')}</label><textarea id="${p}_r" rows="1" class="agrow" maxlength="600" placeholder="she/he/it + verb-s" oninput="agrow(this)">${v('rumus')}</textarea></div>
   <div class="field"><label>${t('gShort')}</label><textarea id="${p}_s" rows="2">${v('penjelasan')}</textarea></div>
-  <div class="field"><label>${t('gKey')} <span class="mu">(${t('gKeyHint')})</span></label><input id="${p}_k" value="${v('kunci')}" maxlength="300" placeholder="he/she/it, tunggal/satu orang, tambah s/es"></div>
+  <div class="field"><label>${t('gKey')} <span class="mu">(${t('gKeyHint')})</span></label><input id="${p}_k" value="${v('kunci')}" maxlength="300" placeholder="she/he/it, tunggal/satu orang, tambah s/es"></div>
   <div class="field"><label>${t('gLong')}</label><textarea id="${p}_d" rows="4">${v('detail')}</textarea></div>
   <div class="field"><label>${t('gEx')}</label><textarea id="${p}_c" rows="3">${v('contoh')}</textarea></div>
   <div class="field"><label>${t('recTitle')}</label><div id="${g?'recWrap':'recWrapNew'}">${recBox(g)}</div></div>
@@ -1732,7 +1732,7 @@ function gTabs(c){return `<div class="seg" style="margin:6px 0 10px"><button cla
 function aGram(){const todo=DB.babs.flatMap(b=>b.words).filter(w=>!(w.tanda&&w.tanda.length));
   return `  ${fold('gadd',t('addGram'),gForm(null))}
   ${fold('gpaste',t('pasteGram'),`<p class="sm mu" style="margin:0 0 8px">${t('pasteGramHint')}</p><button class="btn ghost sm2" style="margin-bottom:10px" onclick="copyGramPrompt()">${t('copyPrompt')}</button>
-    <textarea id="gpb" placeholder="Simple Present | 1 | tense | he/she/it + verb-s | … | … | She goes to school."></textarea><div style="height:10px"></div><button class="btn" type="button" onclick="pasteGrams()">${t('save')}</button>`)}
+    <textarea id="gpb" placeholder="Simple Present | 1 | tense | she/he/it + verb-s | … | … | She goes to school."></textarea><div style="height:10px"></div><button class="btn" type="button" onclick="pasteGrams()">${t('save')}</button>`)}
   ${fold('gmark',t('markOld'),todo.length?`<p class="sm mu" style="margin:0 0 8px"><b>${todo.length}</b> ${t('markOldHint')}</p><button class="btn ghost sm2" style="margin-bottom:10px" onclick="copyMarkPrompt()">${t('copyPrompt')}</button>
     <textarea id="mkb" placeholder="${t('markPaste')}"></textarea><div style="height:10px"></div><button class="btn" type="button" onclick="pasteMarks()">${t('save')}</button>`:`<p class="sm mu" style="margin:0">${t('markOldNone')}</p>`)}
   ${legend()}<p class="sm mu" style="margin:6px 0 0">${t('warnHint')} <b>${t('lv'+topGL())}</b>.</p>${gramList(DB.grammars,null,true)}`}
