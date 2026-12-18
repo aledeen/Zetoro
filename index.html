@@ -1531,10 +1531,16 @@ function whySubjOf(w,m){const toks=whyToks(w&&w.contoh),i=toks.indexOf(norm(m.t)
   const PR={i:'I',you:'you',we:'we',they:'they',he:'he',she:'he',it:'he'};
   for(let k=i+1;k<Math.min(toks.length,i+3);k++)if(PR[toks[k]]&&/^(am|is|are|was|were|do|does)$/.test(norm(m.t)))return PR[toks[k]];
   for(let k=i-1;k>=0&&k>=i-3;k--)if(PR[toks[k]])return PR[toks[k]];return null}
+/* kata utama subjek di kalimat (mis. "His knee hurts" -> knee, "Is the pig dirty?" -> pig) */
+const WHY_DET=new Set('a an the my your his her its our their this that these those some every'.split(' '));
+function whySubjHead(w,m){const toks=whyToks(w&&w.contoh),f=norm(m.t).split(' ')[0],i=toks.indexOf(f);if(i<0)return null;
+  if(i===0&&/^(am|is|are|was|were|do|does)$/.test(f)){for(let k=1;k<toks.length;k++)if(!WHY_DET.has(toks[k]))return toks[k];return null}
+  let k=i-1;while(k>=0&&/^(always|usually|often|never|sometimes|not|also|do|does)$/.test(toks[k]))k--;return k>=0&&!WHY_DET.has(toks[k])?toks[k]:null}
 function whySubjHits(T){const txt=' '+T.join(' ')+' ',out=[];for(const[gk,ws]of SUBJ_WORDS)for(const x of ws)if(txt.includes(' '+x+' ')){out.push([gk,x]);break}return out}
 function whyEval(txt,g,m,w){const T=whyToks(txt),grp=m&&whyGroup(m);
-  if(grp&&T.length>=3){const hs=whySubjHits(T);if(hs.length){const sj=w&&whySubjOf(w,m);
-    const ok=hs.some(([k])=>k===sj)||hs.every(([k])=>grp.includes(k));return{ok,hits:hs.map(x=>x[1]),subj:true}}}
+  if(grp&&T.length>=3){const hs=whySubjHits(T),sj=w&&whySubjOf(w,m),hd=w&&whySubjHead(w,m),hdHit=hd&&!PRON_SUBJ.has(hd)&&whyHas(T,hd);
+    if(hs.length||hdHit){const ok=hs.some(([k])=>k===sj)||(hs.length?hs.every(([k])=>grp.includes(k)):hdHit);
+      return{ok,hits:[...(hdHit?[hd]:[]),...hs.map(x=>x[1])],subj:true}}}
   return whyEvalKw(txt,g,m)}
 function whyEvalKw(txt,g,m){const T=whyToks(txt),ans=new Set(whyToks(m&&m.t));
   const teach=String(g.kunci||'').split(',').map(x=>x.trim()).filter(Boolean);
