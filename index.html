@@ -1512,7 +1512,7 @@ function gPick(i){const q=curQ();if(q.answered)return;q.gsel=i;render()}
 /* ---- soal alasan: dicocokkan dengan kata kunci guru + isi pelajaran grammar ---- */
 const WHY_STOP=new Set('yang dan atau di ke dari untuk karena jadi itu ini adalah dengan pada dalam akan kalau jika juga tidak bukan sudah belum ada harus pakai memakai menggunakan dipakai kata kalimat contoh bentuk biasa seperti lebih maka agar supaya bisa the a an is are am to of in on at and or for with be it this that'.split(' '));
 // konsep umum: kalau pelajaran grammar menyebut pola ini, kata-kata ini dianggap kata kunci juga
-const WHY_CON=[[/v-?s\b|\+ ?s\b|s\/es|-s\b|he\/she\/it/i,['s','es','tambah s','orang ketiga','tunggal','he','she','it','dia']],
+const WHY_CON=[[/v-?s\b|\+ ?s\b|s\/es|-s\b|he\/she\/it|she\s*\/\s*he\s*\/\s*it/i,['s','es','tambah s','orang ketiga','tunggal','he','she','it','dia']],
   [/ing\b/i,['ing','sedang','berlangsung','sekarang']],[/\bv2\b|past|lampau|masa lalu/i,['lampau','masa lalu','kemarin','v2','sudah terjadi','yesterday']],
   [/\bam\b|\bis\b|\bare\b|to be/i,['to be','am','is','are']],[/pronoun|kata ganti/i,['subjek','kata ganti','pronoun','pelaku']],
   [/preposition|kata depan|tempat/i,['tempat','di dalam','di atas','preposition','kata depan']],[/article|\ba\s*\/\s*an\b/i,['huruf mati','huruf hidup','vokal','konsonan','satu','benda']]];
